@@ -24,6 +24,7 @@ import net.minecraftforge.common.ForgeConfig;
 import org.embeddedt.embeddium.client.gui.options.StandardOptions;
 import org.embeddedt.embeddium.impl.gui.options.FullscreenResolutionHelper;
 import org.embeddedt.embeddium.render.ShaderModBridge;
+import org.embeddedt.embeddium.render.chunk.ChunkFadeIn;
 import org.lwjgl.opengl.GL;
 import org.lwjgl.opengl.GLCapabilities;
 
@@ -266,6 +267,12 @@ public class SodiumGameOptionPages {
                         .setBinding((opts, value) -> opts.quality.enableChunkFadeIn = value, opts -> opts.quality.enableChunkFadeIn)
                         .setImpact(OptionImpact.LOW)
                         .build())
+                .add(OptionImpl.createBuilder(int.class, sodiumOpts)
+                        .setId(StandardOptions.Option.CHUNK_FADE_IN_DURATION)
+                        .setControl(option -> new SliderControl(option, ChunkFadeIn.MIN_DURATION_MILLIS, ChunkFadeIn.MAX_DURATION_MILLIS, 50, ControlValueFormatter.translateVariable("embeddium.options.chunk_fade_in_duration.value")))
+                        .setBinding((opts, value) -> opts.quality.chunkFadeInDuration = value, opts -> opts.quality.chunkFadeInDuration)
+                        .setImpact(OptionImpact.LOW)
+                        .build())
                 .build());
 
 
@@ -399,6 +406,15 @@ public class SodiumGameOptionPages {
                         .setControl(TickBoxControl::new)
                         .setImpact(OptionImpact.LOW)
                         .setBinding((opts, value) -> opts.performance.useRenderPassOptimization = value, opts -> opts.performance.useRenderPassOptimization)
+                        .setFlags(OptionFlag.REQUIRES_RENDERER_RELOAD)
+                        .build())
+                .add(OptionImpl.createBuilder(boolean.class, sodiumOpts)
+                        .setId(StandardOptions.Option.HIDDEN_BLOCK_SKIP)
+                        .setName(Component.translatable("embeddium.options.use_hidden_block_skip.name"))
+                        .setTooltip(Component.translatable("embeddium.options.use_hidden_block_skip.tooltip"))
+                        .setControl(TickBoxControl::new)
+                        .setImpact(OptionImpact.MEDIUM)
+                        .setBinding((opts, value) -> opts.performance.useHiddenBlockSkip = value, opts -> opts.performance.useHiddenBlockSkip)
                         .setFlags(OptionFlag.REQUIRES_RENDERER_RELOAD)
                         .build())
                 .add(OptionImpl.createBuilder(boolean.class, sodiumOpts)

@@ -52,6 +52,7 @@ public class SodiumGameOptions {
         @SerializedName("use_translucent_face_sorting_v2")
         public boolean useTranslucentFaceSorting = true;
         public boolean useRenderPassOptimization = true;
+        public boolean useHiddenBlockSkip = true;
         public boolean useNoErrorGLContext = true;
     }
 
@@ -71,6 +72,7 @@ public class SodiumGameOptions {
         public boolean enableVignette = true;
 
         public boolean enableChunkFadeIn = true;
+        public int chunkFadeInDuration = 750;
 
         public boolean useQuadNormalsForShading = false;
     }
